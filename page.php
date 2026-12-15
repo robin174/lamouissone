@@ -1,17 +1,17 @@
-<?php get_header(); ?>
-	
-<div id="content">
-	<div id="inner-content" class="row">
+<?php
+/**
+ * Default page: title and editor content.
+ */
+get_header(); ?>
 
-	    <main id="main" class="large-8 medium-8 columns" role="main">
-			<?php if (have_posts()) : while (have_posts()) : the_post(); ?>
-		    	<?php get_template_part( 'parts/loop', 'page' ); ?>
-		    <?php endwhile; endif; ?>
-		</main>
-
-	    <?php get_sidebar(); ?>
-
-	</div><!-- end .row -->
+<div class="wrap">
+	<?php while ( have_posts() ) : the_post(); ?>
+		<article class="entry flow">
+			<h1><?php the_title(); ?></h1>
+			<?php the_content(); ?>
+			<?php wp_link_pages(); ?>
+		</article>
+	<?php endwhile; ?>
 </div>
 
-<?php get_footer(); ?>
+<?php get_footer();

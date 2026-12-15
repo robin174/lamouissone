@@ -2,84 +2,27 @@
 /*
 Template Name: Page - News
 */
-get_header(); ?>
+get_header();
 
-<section class="area--logo">
-	<figure>
-		<img src="<?php echo get_template_directory_uri(); ?>/images/la-mouissone-logo-general.png" alt="La Mouissone - Olive Grove logo">
-	</figure>
-</section>
-<!-- Social media links here. Or pinned to top. -->
+$news = new WP_Query( array(
+	'post_type'      => 'post',
+	'posts_per_page' => -1,
+	'no_found_rows'  => true,
+) );
+?>
 
-<section class="area--template">
-	<div class="row">
-		<div class="small-12 medium-10 medium-centered large-10 columns">
-			<section class="block--news">
-				<div id="masonryContainer">
-					<div class="row">
-				        <?php
-				            $args=array(
-				 				'post_type' => 'post',
-								'order' => 'DESC',
-								'post_status' => 'publish',
-								// 'posts_per_page' => 3, (offsets by 3, see block below)
-				            );
-				            $my_query = null;
-				            $my_query = new WP_Query($args);
-				            if( $my_query->have_posts() ) {
-				            while ($my_query->have_posts()) : $my_query->the_post(); ?>
+<div class="wrap">
+	<?php get_template_part( 'templates/logo' ); ?>
+	<h1 class="section-title"><?php the_title(); ?></h1>
+	<div class="card-grid">
+		<?php
+		while ( $news->have_posts() ) :
+			$news->the_post();
+			get_template_part( 'templates/card-news' );
+		endwhile;
+		wp_reset_postdata();
+		?>
+	</div>
+</div>
 
-			                    <div class="small-12 medium-6 large-4 columns masonry-brick">
-			                        <?php get_template_part('templates/unit-news'); ?>
-			                    </div>
-				           		
-				        <?php endwhile; }
-				        wp_reset_query();  // Restore global post data stomped by the_post().
-				        ?>
-
-				        <?php /*
-				        <!-- Instagram Template: to explore -->
-	                    <div class="small-12 medium-6 large-4 columns masonry-brick">
-	                        <div class="unit--news">
-								<div class="row">
-									<div class="small-12 medium-12 large-12 columns"><!-- incase we want to take the design to different proportions -->
-										<section class="unit--news-container" >
-							                <section class="item--news-image">
-							                	<a href="https://www.instagram.com/lamouissone/" title="Find La Mouissone on Instagram">Instagram</a>
-							                </section>
-							            </section>
-							        </div>
-							    </div>
-							</div>
-	                    </div>
-	                    */ ?>
-
-				        <?php /*
-				            $args=array(
-				 				'post_type' => 'post',
-								'order' => 'DESC',
-								'post_status' => 'publish',
-								'offset' => 3,
-				            );
-				            $my_query = null;
-				            $my_query = new WP_Query($args);
-				            if( $my_query->have_posts() ) {
-				            while ($my_query->have_posts()) : $my_query->the_post(); ?>
-
-			                    <div class="small-12 medium-6 large-4 columns masonry-brick">
-			                        <?php get_template_part('templates/unit-news'); ?>
-			                    </div>
-
-				        <?php endwhile; }
-				        wp_reset_query();  // Restore global post data stomped by the_post().
-				        */ ?>
-
-			        </div><!-- end .row -->
-		        </div>
-
-			</section>
-		</div>
-	</div><!-- end .row -->
-</section>
-
-<?php get_footer(); ?>
+<?php get_footer();

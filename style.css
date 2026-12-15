@@ -1,11 +1,11 @@
-/******************************************************************
-Theme Name: La Mouissone - Olive Grove 6
-Theme URI: http://www.jointswp.com
-Description: JointsWP / Foundation 6 Theme
-Client: La Mouissone
+/*
+Theme Name: Lamouissone-redesign
+Description: Responsive theme for La Mouissone. Styles live in assets/css/main.css.
 Author: Robin Green
-Version: 6.1
-License: GNU General Public License & MIT
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Tags: Sass
-******************************************************************/
+Version: 1.0.0
+Requires at least: 6.4
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: lamouissone
+*/

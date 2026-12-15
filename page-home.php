@@ -1,69 +1,59 @@
 <?php
 /*
-Template Name: Page - Home New
+Template Name: Page - Home
 */
 get_header(); ?>
 
-<section class="area--logo">
-	<div class="row">
-		<div class="small-12 medium-10 medium-centered large-10 columns">
-			<section class="block--logo">
-				<figure>
-					<img src="<?php echo get_template_directory_uri(); ?>/images/la-mouissone-logo-general.png" alt="La Mouissone - Olive Grove logo">
-				</figure>
-			</section>
-		</div>
-	</div><!-- end .row -->
-</section>
+<div class="wrap wrap--page">
+	<?php get_template_part( 'templates/logo' ); ?>
 
-<section class="area--template">
-	<div class="row">
-		<div class="small-12 medium-12 medium-centered large-11 columns">
-			<section class="block--strapline">
-				<h2 class="font--strapline-home text-center"><?php the_field('unit_homepage_strapline');?></h2>
-			</section>
+	<?php if ( get_field( 'unit_homepage_strapline' ) ) : ?>
+		<h1 class="strapline"><?php the_field( 'unit_homepage_strapline' ); ?></h1>
+	<?php endif; ?>
 
-			<?php if(get_field('unit_homepage_advert') ): ?>
-				<section class="block--advert">
-					<a href="<?php the_field('unit_homepage_advert_link');?>" title=""><img src="<?php the_field('unit_homepage_advert_image');?>" title="Latest from La Mouissone"></a>
-				</section>
+	<?php if ( get_field( 'unit_homepage_advert' ) ) : ?>
+		<a class="advert" href="<?php echo esc_url( get_field( 'unit_homepage_advert_link' ) ); ?>">
+			<?php echo wp_get_attachment_image( (int) get_field( 'unit_homepage_advert_image', false, false ), 'full', false, array( 'alt' => __( 'Latest from La Mouissone', 'lamouissone' ) ) ); ?>
+		</a>
+	<?php endif; ?>
+
+	<div class="home-boxes">
+		<?php
+		foreach ( array( 'two_boxes_row01', 'two_boxes_row02' ) as $row ) :
+			while ( have_rows( $row ) ) :
+				the_row();
+				get_template_part( 'templates/home-box' );
+			endwhile;
+		endforeach;
+		?>
+	</div>
+
+	<?php
+	$areas      = new WP_Query( array(
+		'post_type'      => 'area',
+		'posts_per_page' => 3,
+		'no_found_rows'  => true,
+	) );
+	$areas_page = get_page_by_path( 'areas' );
+
+	if ( $areas->have_posts() ) :
+		?>
+		<section>
+			<h2 class="section-title"><?php the_field( 'unit_areas_title' ); ?></h2>
+			<div class="card-grid">
+				<?php
+				while ( $areas->have_posts() ) :
+					$areas->the_post();
+					get_template_part( 'templates/card-area' );
+				endwhile;
+				wp_reset_postdata();
+				?>
+			</div>
+			<?php if ( $areas_page ) : ?>
+				<p class="see-all"><a href="<?php echo esc_url( get_permalink( $areas_page ) ); ?>"><?php esc_html_e( 'See all areas', 'lamouissone' ); ?></a></p>
 			<?php endif; ?>
+		</section>
+	<?php endif; ?>
+</div>
 
-			<!-- Grid: New -->
-			<section class="block--template">
-				<?php get_template_part('templates/grid--homepage-new'); ?>
-			</section>
-
-			<?php /*
-			<?php 
-                if(pll_current_language() == 'en') {
-                    echo 'Only in english';
-                } elseif(pll_current_language() == 'fr') {
-                    echo 'Seulment en francais'; 
-                }  
-        	?>
-        	*/?>
-
-        	<!-- If English, show Areas -->
-			<?php if(pll_current_language() == 'en'): ?>
-				<!-- Row: Areas) -->
-				<section class="block--areas">
-					<?php get_template_part('templates/row--areas'); ?>
-				</section>
-			<?php endif; ?>
-
-			<!-- Row: Instagram -->
-			<?php /* 
-			<section class="block--instagram">
-				<?php get_template_part('templates/row--instagram'); ?>
-			</section>
-			*/ ?>
-		</div>
-	</div><!-- end .row -->
-</section>
-
-<section class="area--contact">
-	<?php get_template_part('contact'); ?>
-</section>
-
-<?php get_footer(); ?>
+<?php get_footer();

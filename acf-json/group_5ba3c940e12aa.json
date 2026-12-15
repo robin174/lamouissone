@@ -1,0 +1,655 @@
+{
+    "key": "group_5ba3c940e12aa",
+    "title": "Area Building Blocks - Additional",
+    "fields": [
+        {
+            "key": "field_5b992563ca312",
+            "label": "Additional Area Content",
+            "name": "add_area_c",
+            "aria-label": "",
+            "type": "flexible_content",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layouts": {
+                "layout_5ba3c940e6bcd": {
+                    "key": "layout_5ba3c940e6bcd",
+                    "name": "block_inspir",
+                    "label": "Block - Inspiration",
+                    "display": "row",
+                    "sub_fields": [
+                        {
+                            "key": "field_5b9926e43393a",
+                            "label": "Unit - Title",
+                            "name": "u_title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Optional",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "maxlength": ""
+                        },
+                        {
+                            "key": "field_5b9928243393f",
+                            "label": "Unit - Bullet Inspiration",
+                            "name": "u_bullet_inspir",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "collapsed": "",
+                            "min": 0,
+                            "max": 0,
+                            "layout": "row",
+                            "button_label": "Add New Inspiration List",
+                            "sub_fields": [
+                                {
+                                    "key": "field_5b99285333940",
+                                    "label": "Unit - Title to Inspiration List",
+                                    "name": "ut_insp_list",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "Optional",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "placeholder": "",
+                                    "prepend": "",
+                                    "append": "",
+                                    "maxlength": "",
+                                    "parent_repeater": "field_5b9928243393f"
+                                },
+                                {
+                                    "key": "field_5b99289d33941",
+                                    "label": "Unit - Bullet Inspiration",
+                                    "name": "u_bullet_insp",
+                                    "aria-label": "",
+                                    "type": "repeater",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "collapsed": "",
+                                    "min": 0,
+                                    "max": 0,
+                                    "layout": "row",
+                                    "button_label": "Add Inspiration",
+                                    "sub_fields": [
+                                        {
+                                            "key": "field_5b9928c133942",
+                                            "label": "Item - Inspiration",
+                                            "name": "item_inspiration",
+                                            "aria-label": "",
+                                            "type": "text",
+                                            "instructions": "",
+                                            "required": 0,
+                                            "conditional_logic": 0,
+                                            "wrapper": {
+                                                "width": "",
+                                                "class": "",
+                                                "id": ""
+                                            },
+                                            "default_value": "",
+                                            "placeholder": "",
+                                            "prepend": "",
+                                            "append": "",
+                                            "formatting": "html",
+                                            "maxlength": "",
+                                            "parent_repeater": "field_5b99289d33941"
+                                        }
+                                    ],
+                                    "rows_per_page": 20,
+                                    "parent_repeater": "field_5b9928243393f"
+                                }
+                            ],
+                            "rows_per_page": 20
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_5ba3c940e6c14": {
+                    "key": "layout_5ba3c940e6c14",
+                    "name": "block_plant",
+                    "label": "Block - Plant List",
+                    "display": "row",
+                    "sub_fields": [
+                        {
+                            "key": "field_5b992b30d6bdf",
+                            "label": "Unit - Title",
+                            "name": "u_title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Optional",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "maxlength": ""
+                        },
+                        {
+                            "key": "field_5b992b30d6be0",
+                            "label": "Unit - Bullet Plant",
+                            "name": "u_bullet_plant",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "collapsed": "",
+                            "min": 0,
+                            "max": 0,
+                            "layout": "row",
+                            "button_label": "Add New Plant List",
+                            "sub_fields": [
+                                {
+                                    "key": "field_5b992b30d6be1",
+                                    "label": "Unit - Title to Plant List",
+                                    "name": "ut_pl_list",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "Optional",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "placeholder": "",
+                                    "prepend": "",
+                                    "append": "",
+                                    "maxlength": "",
+                                    "parent_repeater": "field_5b992b30d6be0"
+                                },
+                                {
+                                    "key": "field_5b992b30d6be2",
+                                    "label": "Unit - Bullet Plant",
+                                    "name": "u_bullet_pl",
+                                    "aria-label": "",
+                                    "type": "repeater",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "collapsed": "",
+                                    "min": 0,
+                                    "max": 0,
+                                    "layout": "table",
+                                    "button_label": "Add Plant",
+                                    "sub_fields": [
+                                        {
+                                            "key": "field_5b992b30d6be3",
+                                            "label": "Item - Plant (latin)",
+                                            "name": "item_plant_latin",
+                                            "aria-label": "",
+                                            "type": "text",
+                                            "instructions": "Optional",
+                                            "required": 0,
+                                            "conditional_logic": 0,
+                                            "wrapper": {
+                                                "width": "",
+                                                "class": "",
+                                                "id": ""
+                                            },
+                                            "default_value": "",
+                                            "placeholder": "",
+                                            "prepend": "",
+                                            "append": "",
+                                            "maxlength": "",
+                                            "parent_repeater": "field_5b992b30d6be2"
+                                        },
+                                        {
+                                            "key": "field_5bb48da9e3a90",
+                                            "label": "Item - Plant (en)",
+                                            "name": "item_plant_eng",
+                                            "aria-label": "",
+                                            "type": "text",
+                                            "instructions": "Optional",
+                                            "required": 0,
+                                            "conditional_logic": 0,
+                                            "wrapper": {
+                                                "width": "",
+                                                "class": "",
+                                                "id": ""
+                                            },
+                                            "default_value": "",
+                                            "placeholder": "",
+                                            "prepend": "",
+                                            "append": "",
+                                            "maxlength": "",
+                                            "parent_repeater": "field_5b992b30d6be2"
+                                        }
+                                    ],
+                                    "rows_per_page": 20,
+                                    "parent_repeater": "field_5b992b30d6be0"
+                                }
+                            ],
+                            "rows_per_page": 20
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_5ba3c940e6c56": {
+                    "key": "layout_5ba3c940e6c56",
+                    "name": "block_read",
+                    "label": "Block - Reading List",
+                    "display": "row",
+                    "sub_fields": [
+                        {
+                            "key": "field_5b992af3d6bd9",
+                            "label": "Unit - Title",
+                            "name": "u_title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Optional",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "maxlength": ""
+                        },
+                        {
+                            "key": "field_5b992af3d6bda",
+                            "label": "Unit - Bullet Reading",
+                            "name": "u_bullet_reading",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "collapsed": "",
+                            "min": 0,
+                            "max": 0,
+                            "layout": "row",
+                            "button_label": "Add New Reading List",
+                            "sub_fields": [
+                                {
+                                    "key": "field_5b992af3d6bdb",
+                                    "label": "Unit - Title to Reading List",
+                                    "name": "ut_read_list",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "Optional",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "placeholder": "",
+                                    "prepend": "",
+                                    "append": "",
+                                    "maxlength": "",
+                                    "parent_repeater": "field_5b992af3d6bda"
+                                },
+                                {
+                                    "key": "field_5b992af3d6bdc",
+                                    "label": "Unit - Bullet Reading",
+                                    "name": "u_bullet_read",
+                                    "aria-label": "",
+                                    "type": "repeater",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "collapsed": "",
+                                    "min": 0,
+                                    "max": 0,
+                                    "layout": "row",
+                                    "button_label": "Add Reading",
+                                    "sub_fields": [
+                                        {
+                                            "key": "field_5b992af3d6bdd",
+                                            "label": "Item - Title",
+                                            "name": "item_title",
+                                            "aria-label": "",
+                                            "type": "text",
+                                            "instructions": "",
+                                            "required": 0,
+                                            "conditional_logic": 0,
+                                            "wrapper": {
+                                                "width": "",
+                                                "class": "",
+                                                "id": ""
+                                            },
+                                            "default_value": "",
+                                            "placeholder": "",
+                                            "prepend": "",
+                                            "append": "",
+                                            "formatting": "html",
+                                            "maxlength": "",
+                                            "parent_repeater": "field_5b992af3d6bdc"
+                                        },
+                                        {
+                                            "key": "field_5b992c93a7907",
+                                            "label": "Item - Author",
+                                            "name": "item_author",
+                                            "aria-label": "",
+                                            "type": "text",
+                                            "instructions": "Optional",
+                                            "required": 0,
+                                            "conditional_logic": 0,
+                                            "wrapper": {
+                                                "width": "",
+                                                "class": "",
+                                                "id": ""
+                                            },
+                                            "default_value": "",
+                                            "placeholder": "",
+                                            "prepend": "",
+                                            "append": "",
+                                            "maxlength": "",
+                                            "parent_repeater": "field_5b992af3d6bdc"
+                                        },
+                                        {
+                                            "key": "field_5b992cb2a7908",
+                                            "label": "Item - ISBN",
+                                            "name": "item_isbn",
+                                            "aria-label": "",
+                                            "type": "text",
+                                            "instructions": "Optional",
+                                            "required": 0,
+                                            "conditional_logic": 0,
+                                            "wrapper": {
+                                                "width": "",
+                                                "class": "",
+                                                "id": ""
+                                            },
+                                            "default_value": "",
+                                            "placeholder": "",
+                                            "prepend": "",
+                                            "append": "",
+                                            "maxlength": "",
+                                            "parent_repeater": "field_5b992af3d6bdc"
+                                        }
+                                    ],
+                                    "rows_per_page": 20,
+                                    "parent_repeater": "field_5b992af3d6bda"
+                                }
+                            ],
+                            "rows_per_page": 20
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_5ba3c940e6c96": {
+                    "key": "layout_5ba3c940e6c96",
+                    "name": "block_sup",
+                    "label": "Block - Supplier List",
+                    "display": "row",
+                    "sub_fields": [
+                        {
+                            "key": "field_5b992b7fd6be5",
+                            "label": "Unit - Title",
+                            "name": "u_title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Optional",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "maxlength": ""
+                        },
+                        {
+                            "key": "field_5b992b7fd6be6",
+                            "label": "Unit - Bullet Supplier",
+                            "name": "u_bullet_supplier",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "collapsed": "",
+                            "min": 0,
+                            "max": 0,
+                            "layout": "row",
+                            "button_label": "Add New Supplier List",
+                            "sub_fields": [
+                                {
+                                    "key": "field_5b992b7fd6be7",
+                                    "label": "Unit - Title to Supplier List",
+                                    "name": "ut_sup_list",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "Optional",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "placeholder": "",
+                                    "prepend": "",
+                                    "append": "",
+                                    "maxlength": "",
+                                    "parent_repeater": "field_5b992b7fd6be6"
+                                },
+                                {
+                                    "key": "field_5b992b7fd6be8",
+                                    "label": "Unit - Bullet Supplier",
+                                    "name": "u_bullet_sup",
+                                    "aria-label": "",
+                                    "type": "repeater",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "collapsed": "",
+                                    "min": 0,
+                                    "max": 0,
+                                    "layout": "row",
+                                    "button_label": "Add Supplier",
+                                    "sub_fields": [
+                                        {
+                                            "key": "field_5b992b7fd6be9",
+                                            "label": "Item - Name",
+                                            "name": "item_name",
+                                            "aria-label": "",
+                                            "type": "text",
+                                            "instructions": "",
+                                            "required": 0,
+                                            "conditional_logic": 0,
+                                            "wrapper": {
+                                                "width": "",
+                                                "class": "",
+                                                "id": ""
+                                            },
+                                            "default_value": "",
+                                            "placeholder": "",
+                                            "prepend": "",
+                                            "append": "",
+                                            "formatting": "html",
+                                            "maxlength": "",
+                                            "parent_repeater": "field_5b992b7fd6be8"
+                                        },
+                                        {
+                                            "key": "field_5b992cfaa7909",
+                                            "label": "Item - Location",
+                                            "name": "item_location",
+                                            "aria-label": "",
+                                            "type": "text",
+                                            "instructions": "Optional",
+                                            "required": 0,
+                                            "conditional_logic": 0,
+                                            "wrapper": {
+                                                "width": "",
+                                                "class": "",
+                                                "id": ""
+                                            },
+                                            "default_value": "",
+                                            "placeholder": "",
+                                            "prepend": "",
+                                            "append": "",
+                                            "maxlength": "",
+                                            "parent_repeater": "field_5b992b7fd6be8"
+                                        },
+                                        {
+                                            "key": "field_5b992d07a790a",
+                                            "label": "Item - URL (Full)",
+                                            "name": "item_url_full",
+                                            "aria-label": "",
+                                            "type": "text",
+                                            "instructions": "",
+                                            "required": 0,
+                                            "conditional_logic": 0,
+                                            "wrapper": {
+                                                "width": "",
+                                                "class": "",
+                                                "id": ""
+                                            },
+                                            "default_value": "",
+                                            "placeholder": "",
+                                            "prepend": "",
+                                            "append": "",
+                                            "formatting": "html",
+                                            "maxlength": "",
+                                            "parent_repeater": "field_5b992b7fd6be8"
+                                        },
+                                        {
+                                            "key": "field_5b992d25a790b",
+                                            "label": "Item - URL (Clean)",
+                                            "name": "item_url_clean",
+                                            "aria-label": "",
+                                            "type": "text",
+                                            "instructions": "",
+                                            "required": 0,
+                                            "conditional_logic": 0,
+                                            "wrapper": {
+                                                "width": "",
+                                                "class": "",
+                                                "id": ""
+                                            },
+                                            "default_value": "",
+                                            "placeholder": "",
+                                            "prepend": "",
+                                            "append": "",
+                                            "formatting": "html",
+                                            "maxlength": "",
+                                            "parent_repeater": "field_5b992b7fd6be8"
+                                        }
+                                    ],
+                                    "rows_per_page": 20,
+                                    "parent_repeater": "field_5b992b7fd6be6"
+                                }
+                            ],
+                            "rows_per_page": 20
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                }
+            },
+            "button_label": "Add Additional Area Content",
+            "min": "",
+            "max": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "area"
+            }
+        ]
+    ],
+    "menu_order": 5,
+    "position": "normal",
+    "style": "seamless",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": false,
+    "display_title": "",
+    "enable_acf_abilities": true,
+    "ai_description": "",
+    "modified": 1541074382
+}

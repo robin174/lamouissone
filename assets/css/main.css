@@ -1,0 +1,823 @@
+/* ==========================================================================
+   La Mouissone
+   1. Fonts and tokens  2. Base  3. Layout  4. Header  5. Footer
+   6. Page header  7. Building blocks  8. Area lists  9. Cards  10. Home
+   ========================================================================== */
+
+/* 1. Fonts and tokens
+   ========================================================================== */
+
+@font-face {
+	font-family: "Montserrat";
+	src: url("../fonts/montserrat.woff2") format("woff2");
+	font-weight: 500 700;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Montserrat";
+	src: url("../fonts/montserrat-italic.woff2") format("woff2");
+	font-style: italic;
+	font-weight: 500 700;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "EB Garamond";
+	src: url("../fonts/eb-garamond.woff2") format("woff2");
+	font-weight: 400 700;
+	font-display: swap;
+}
+
+:root {
+	--green: #a6ae48;
+	--olive: #656733;
+	--olive-dark: #444522;
+	--white: #fff;
+
+	--font-sans: "Montserrat", system-ui, sans-serif;
+	--font-display: "EB Garamond", Georgia, serif;
+
+	--gap: clamp(1.25rem, 3vw, 2rem);
+	--space: clamp(2rem, 5vw, 3rem);
+	--gutter: clamp(1rem, 4vw, 2rem);
+
+	--width-page: 72rem;
+	--width-wide: 65rem;
+	--width-text: 48rem;
+
+	--shadow: 0 0 5px rgb(0 0 0 / 0.2);
+	--shadow-hover: 0 0 10px rgb(0 0 0 / 0.4);
+}
+
+/* 2. Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+body {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	min-height: 100dvh;
+	margin: 0;
+	background: var(--olive-dark);
+	color: var(--olive-dark);
+	font: 500 1rem/1.6 var(--font-sans);
+	overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4, h5, h6, p, ul, ol, figure, blockquote, address {
+	margin: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	font-weight: 600;
+	line-height: 1.3;
+	text-wrap: balance;
+}
+
+h3 {
+	font-size: 1.25rem;
+}
+
+ul, ol {
+	padding-left: 1.5em;
+}
+
+img, svg, video, iframe {
+	display: block;
+	max-width: 100%;
+}
+
+img, video {
+	height: auto;
+}
+
+iframe {
+	border: 0;
+}
+
+address {
+	font-style: italic;
+}
+
+a {
+	color: var(--olive);
+	text-underline-offset: 0.15em;
+}
+
+a:hover {
+	color: var(--olive-dark);
+}
+
+:focus-visible {
+	outline: 3px solid var(--green);
+	outline-offset: 3px;
+}
+
+.icon {
+	flex: none;
+	width: 1.5em;
+	height: 1.5em;
+}
+
+.text-center {
+	text-align: center;
+}
+
+.skip-link {
+	position: absolute;
+	z-index: 20;
+	padding: 0.75rem 1.25rem;
+	background: var(--white);
+	transform: translateY(-110%);
+}
+
+.skip-link:focus {
+	transform: none;
+}
+
+.screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* 3. Layout
+   ========================================================================== */
+
+.site-main {
+	flex: 1;
+	background: url("../images/lmgh-texture.jpg");
+}
+
+.wrap {
+	width: min(100% - 2 * var(--gutter), var(--width-wide));
+	margin-inline: auto;
+	padding-block: var(--space);
+}
+
+.wrap--page {
+	max-width: var(--width-page);
+}
+
+/* Even vertical rhythm between direct children. */
+.flow > * + * {
+	margin-top: 1rem;
+}
+
+.entry {
+	max-width: var(--width-text);
+	margin-inline: auto;
+}
+
+.entry::after {
+	content: "";
+	display: block;
+	clear: both;
+}
+
+.entry .alignleft {
+	float: left;
+	margin: 0 1.5em 1em 0;
+}
+
+.entry .alignright {
+	float: right;
+	margin: 0 0 1em 1.5em;
+}
+
+.entry .aligncenter {
+	margin-inline: auto;
+}
+
+.logo {
+	padding-bottom: var(--space);
+}
+
+.logo img {
+	margin-inline: auto;
+}
+
+.section-title {
+	margin-bottom: 1.5rem;
+	font: 600 clamp(2rem, 5vw, 2.5rem)/1.2 var(--font-display);
+	text-align: center;
+}
+
+.card-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+	gap: var(--gap);
+}
+
+.pagination {
+	margin-top: var(--space);
+	text-align: center;
+}
+
+.pagination .page-numbers {
+	padding: 0.5rem;
+}
+
+/* 4. Header
+   ========================================================================== */
+
+.site-header {
+	position: relative;
+	z-index: 10;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0 1rem;
+	min-height: 3.5rem;
+	padding-inline: var(--gutter);
+	background: var(--olive);
+	border-bottom: 7px solid var(--green);
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+.site-header a,
+.site-header__toggle {
+	color: var(--white);
+	text-decoration: none;
+}
+
+.site-header__name {
+	padding-block: 0.75rem;
+}
+
+.site-header__toggle {
+	display: none;
+	min-height: 2.75rem;
+	padding: 0 0.5rem;
+	background: none;
+	border: 0;
+	font: inherit;
+	cursor: pointer;
+}
+
+.site-nav ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.site-nav a {
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+	padding: 0.75rem;
+}
+
+.site-nav a:hover,
+.site-nav [aria-current="page"] {
+	background: var(--olive-dark);
+}
+
+/* Small screens: the menu drops below the bar with sub menus always shown.
+   Without JavaScript it is simply always open. */
+@media (width < 64rem) {
+	.site-nav {
+		flex: 1 0 100%;
+		margin-inline: calc(-1 * var(--gutter));
+		background: var(--olive-dark);
+	}
+
+	.site-nav a {
+		padding-inline: var(--gutter);
+		border-top: 1px solid rgb(255 255 255 / 0.12);
+	}
+
+	.site-nav .sub-menu a {
+		padding-left: calc(var(--gutter) + 1.25rem);
+	}
+
+	@media (scripting: enabled) {
+		.site-header__toggle {
+			display: block;
+		}
+
+		.site-nav:not(.is-open) {
+			display: none;
+		}
+	}
+}
+
+@media (width >= 64rem) {
+	.site-nav__list {
+		display: flex;
+		align-items: center;
+	}
+
+	.site-nav__list > li {
+		position: relative;
+	}
+
+	.site-nav .menu-item-has-children > a::after {
+		content: "";
+		width: 0.4em;
+		height: 0.4em;
+		margin: -0.2em 0 0 0.15em;
+		border: solid currentcolor;
+		border-width: 0 2px 2px 0;
+		transform: rotate(45deg);
+	}
+
+	.site-nav .sub-menu {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		min-width: 13rem;
+		background: var(--olive);
+		box-shadow: var(--shadow-hover);
+		visibility: hidden;
+		opacity: 0;
+		transition: opacity 0.2s, visibility 0.2s;
+	}
+
+	.site-nav li:hover > .sub-menu,
+	.site-nav li:focus-within > .sub-menu {
+		visibility: visible;
+		opacity: 1;
+	}
+}
+
+/* 5. Footer
+   ========================================================================== */
+
+.site-footer {
+	padding: var(--space) var(--gutter) 1.5rem;
+	background: var(--olive) url("../images/lm-use-olives-10.png");
+	border-bottom: 7px solid var(--green);
+	box-shadow: inset 0 10px 17px -10px rgb(0 0 0 / 0.5);
+	color: var(--white);
+}
+
+.site-footer a {
+	color: inherit;
+}
+
+.site-footer a:hover {
+	text-decoration-thickness: 2px;
+}
+
+.site-footer__inner {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+	gap: var(--gap) var(--space);
+	max-width: var(--width-page);
+	margin-inline: auto;
+}
+
+.site-footer__title {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-bottom: 0.5rem;
+	font-size: 1rem;
+	font-weight: 700;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+}
+
+.site-footer p + p {
+	margin-top: 0.5rem;
+}
+
+.site-footer__legal {
+	grid-column: 1 / -1;
+	font-size: 0.875rem;
+}
+
+/* 6. Page header
+   ========================================================================== */
+
+.page-header {
+	position: relative;
+	display: grid;
+	place-items: center;
+	min-height: clamp(12rem, 24vw, 24rem);
+	padding: 2rem var(--gutter);
+	text-align: center;
+}
+
+.page-header--plain {
+	min-height: 10rem;
+	background: var(--olive);
+}
+
+.page-header__image {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.page-header__title {
+	position: relative;
+	max-width: 100%;
+	padding: 0.75em clamp(1em, 4vw, 2em);
+	background: rgb(0 0 0 / 0.65);
+	color: var(--white);
+	font-size: clamp(1rem, 3vw, 1.125rem);
+	letter-spacing: clamp(0.15em, 1vw, 0.3em);
+	text-transform: uppercase;
+}
+
+/* 7. Building blocks
+   ========================================================================== */
+
+/* Text sits in a narrower column; .wide blocks use the full wrap. */
+.blocks > * {
+	max-width: min(100%, var(--width-text));
+	margin-inline: auto;
+}
+
+.blocks > .wide {
+	max-width: none;
+}
+
+.blocks > * + * {
+	margin-top: 1rem;
+}
+
+.blocks > h2,
+.blocks > h3 {
+	margin-top: 2rem;
+}
+
+.blocks > :first-child {
+	margin-top: 0;
+}
+
+.subheading {
+	font-size: clamp(1.125rem, 3.5vw, 1.5rem);
+	font-weight: 700;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+}
+
+.intro {
+	font-size: clamp(1.125rem, 3vw, 1.375rem);
+	font-weight: 600;
+}
+
+.note {
+	padding-top: 1rem;
+	border-top: 2px dashed var(--green);
+	font-size: 0.9rem;
+	font-style: italic;
+	font-weight: 600;
+}
+
+.blocks > .figure,
+.blocks > .figure-grid {
+	margin-block: var(--gap);
+}
+
+.figure img {
+	width: auto;
+	border: 5px solid var(--white);
+	box-shadow: var(--shadow);
+}
+
+.figure figcaption {
+	margin-top: 0.75rem;
+	padding-left: 0.75rem;
+	border-left: 5px solid var(--green);
+	color: var(--olive);
+	font-size: 0.9rem;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+.figure-grid {
+	display: grid;
+	gap: var(--gap);
+	align-items: start;
+}
+
+@media (width >= 40rem) {
+	.figure-grid--2 {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.figure-grid--3 {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+.blocks > .separator {
+	margin-block: var(--space);
+}
+
+.blocks > .video {
+	width: 100%;
+	margin-block: var(--gap);
+	aspect-ratio: 16 / 9;
+}
+
+.panel {
+	display: grid;
+	gap: var(--gap);
+	align-items: center;
+	padding: var(--gap);
+}
+
+.blocks > .panel {
+	margin-block: var(--gap);
+}
+
+.panel > img {
+	width: 9rem;
+}
+
+.panel--contact {
+	background: rgb(166 174 72 / 0.25);
+}
+
+.panel--guesthouse {
+	background: rgb(101 103 51 / 0.1);
+	border: 1px solid rgb(101 103 51 / 0.5);
+}
+
+.panel--guesthouse > img {
+	aspect-ratio: 1;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+@media (width >= 40rem) {
+	.panel {
+		grid-template-columns: 9rem 1fr;
+	}
+}
+
+.pricing {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.pricing th,
+.pricing td {
+	padding: 0.75rem;
+	text-align: left;
+}
+
+.pricing thead {
+	background: rgb(0 0 0 / 0.15);
+}
+
+.pricing tbody tr {
+	background: rgb(0 0 0 / 0.05);
+}
+
+.pricing tbody tr:nth-child(even) {
+	background: rgb(0 0 0 / 0.1);
+}
+
+/* 8. Area lists
+   ========================================================================== */
+
+.area-lists {
+	background: url("../images/lmgh-texture-additional.jpg");
+	box-shadow: inset 0 10px 15px -10px rgb(0 0 0 / 0.2);
+}
+
+.area-list {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--gap);
+}
+
+.area-list + .area-list {
+	margin-top: var(--space);
+}
+
+.area-list h2,
+.area-list h3 {
+	font-family: var(--font-display);
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.area-list h2 {
+	margin-bottom: 0.75rem;
+	font-size: 2rem;
+}
+
+.area-list h3 {
+	margin-bottom: 0.5rem;
+	font-size: 1.375rem;
+	text-transform: uppercase;
+}
+
+.area-list ul + h3 {
+	margin-top: 1.5rem;
+}
+
+.area-list li + li {
+	margin-top: 0.35rem;
+}
+
+@media (width >= 48rem) {
+	.area-list {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+	}
+}
+
+@media (width < 48rem) {
+	.area-list__head img {
+		width: 8rem;
+	}
+}
+
+/* 9. Cards
+   ========================================================================== */
+
+.card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	background: var(--white);
+	box-shadow: var(--shadow);
+}
+
+.card__image {
+	width: 100%;
+}
+
+/* The link covers the whole card. */
+.card--area a::after,
+.home-box a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.card--area,
+.home-box {
+	transition: box-shadow 0.2s;
+}
+
+.card--area:hover,
+.home-box:hover {
+	box-shadow: var(--shadow-hover);
+}
+
+.card--area .card__image {
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+}
+
+.card__title {
+	flex: 1;
+	padding: 1.25rem 0.5rem;
+	background: var(--olive) url("../images/lm-use-olives-10.png");
+	border-top: 3px solid var(--olive-dark);
+	font-size: 1.125rem;
+	text-align: center;
+}
+
+.card__title a {
+	color: var(--white);
+	text-decoration: none;
+}
+
+.card__body {
+	padding: 1.25rem;
+	font-size: 0.9375rem;
+}
+
+.card__date {
+	display: block;
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+}
+
+.card__heading {
+	font-size: 1.3rem;
+	font-weight: 700;
+}
+
+.card--year {
+	align-self: start;
+}
+
+.card--year img {
+	width: 100%;
+}
+
+.single-card {
+	max-width: 36rem;
+	margin-inline: auto;
+}
+
+/* 10. Home
+   ========================================================================== */
+
+.strapline {
+	max-width: 68rem;
+	margin: 0 auto var(--space);
+	font-size: clamp(1.125rem, 3vw, 1.5rem);
+	line-height: 1.5;
+	text-align: center;
+}
+
+.advert {
+	display: block;
+	margin-bottom: var(--space);
+}
+
+.advert img {
+	margin-inline: auto;
+}
+
+.home-boxes {
+	display: grid;
+	gap: var(--gap);
+	margin-bottom: var(--space);
+}
+
+@media (width >= 64rem) {
+	.home-boxes {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+.home-box {
+	position: relative;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	background: var(--box-colour, var(--green));
+	box-shadow: var(--shadow);
+}
+
+.home-box__image {
+	width: 100%;
+	height: 100%;
+	aspect-ratio: 1;
+	object-fit: cover;
+}
+
+.home-box__text {
+	padding: clamp(1rem, 4vw, 2rem);
+}
+
+.home-box__head {
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+}
+
+.home-box__title {
+	margin-block: 0.75rem 0.5rem;
+	font-size: clamp(1.125rem, 3.5vw, 1.5rem);
+	line-height: 1.1;
+}
+
+.home-box__title a {
+	color: var(--white);
+	text-decoration: none;
+}
+
+.home-box__cta {
+	font-size: 0.8rem;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.see-all {
+	margin-top: var(--gap);
+	font-size: clamp(1.25rem, 3vw, 1.6rem);
+	font-weight: 600;
+	text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition: none !important;
+	}
+}
